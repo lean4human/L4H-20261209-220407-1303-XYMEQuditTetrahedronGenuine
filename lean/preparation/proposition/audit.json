@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The case d=2 lies in the four-qubit discussion. Larger d lies in the conjectured extension.",
+      "clause": "state-domain",
+      "conclusion": "Biseparability is required of the same state ψ in the chosen common dimension.",
+      "definitions": "A function from four local basis labels to complex numbers specifies the amplitudes in the tensor-product basis.",
+      "dependencies": "The finite local index type Fin d encodes the basis of C^d at each of the four parties.",
+      "hypotheses": "The bound d≥2 identifies the same dimensions in the integer and natural formulations. The norm condition restricts the functions to unit states.",
+      "nonvacuity": "A computational basis vector supplies a unit state at every allowed dimension. The fixed disproof uses d=8.",
+      "quantifiers": "The bound applies to each universally quantified dimension, and the state quantifier uses the corresponding basis.",
+      "scope_and_credit": "The authors discuss qubits on page 3 and propose the extension for local dimensions above two on page 5. Issue #20861 fixes the common-d statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero amplitudes contribute zero. A state may have support on a strict subset of the computational basis.",
+      "clause": "unit-normalization",
+      "conclusion": "The zero-volume implication concerns normalized pure states and the reductions computed from them.",
+      "definitions": "The modulus of the complex amplitude is the norm of that coefficient in Lean.",
+      "dependencies": "The finite sum has the basis index type Fin 4 → Fin d used to represent the amplitudes.",
+      "hypotheses": "The sum of squared moduli is exactly one before the two statements about admissible fills apply.",
+      "nonvacuity": "A basis vector satisfies normalization. The fixed dimension-eight witness also satisfies precisely this condition.",
+      "quantifiers": "The sum ranges over all basis configurations x of the four parties for each fixed state.",
+      "scope_and_credit": "The normalization of the pure-state coefficients agrees with the source example on page 3, Eq. (6).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero eigenvalues contribute zero, allowing rank-deficient one-party and two-party density matrices.",
+      "clause": "reduced-entropy",
+      "conclusion": "The resulting entropies give the right sides of the face equations and signed radical equations.",
+      "definitions": "The finite sums implement partial trace of the rank-one density matrix. The spectral entropy divides the natural-log sum by log 2.",
+      "dependencies": "The construction uses basis partial traces and Mathlib spectral operations. Opposite sides of a pure cut have the same entropy.",
+      "hypotheses": "Normalization gives trace one. The reductions are Hermitian and positive semidefinite for the normalized state.",
+      "nonvacuity": "The entropy applies to both rank-one and mixed reduced states, including the witness reductions.",
+      "quantifiers": "Four one-party reductions and three distinct two-party reductions are taken from the same ψ.",
+      "scope_and_credit": "Page 1 defines the base-two entropy and page 2 Eqs. (3)–(4) specify the one-party and two-party cuts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero coordinates are allowed, including the degenerate cases considered in criterion (A).",
+      "clause": "face-equations",
+      "conclusion": "These four equalities and nonnegativity are the area and marginal constraints of AdmissibleFill.",
+      "definitions": "The order AB, AC, AD, BC, BD, CD identifies each unordered pair with one index.",
+      "dependencies": "The four occurrences of rho1 retain A, B, C and D in order and apply the same base-two entropy.",
+      "hypotheses": "The three areas incident to any given face add to the corresponding one-party entropy.",
+      "nonvacuity": "The archived witness uses the area vector (1,1,1,0,0,0) with face entropies (3,1,1,1).",
+      "quantifiers": "Nonnegativity applies to all six coordinates and the marginal equality applies to all four faces.",
+      "scope_and_credit": "Page 2 Figure 2 labels the paired areas. Equation (3) imposes their incidence sum on each face.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The undivided equations admit ell=0 when all the signed factors vanish.",
+      "clause": "radical-equations",
+      "conclusion": "The radical and face equalities together with nonnegativity define a valid tuple for the fixed state.",
+      "definitions": "Each square root takes the product of the two opposite areas. The minus sign tracks the matching cut in each equation.",
+      "dependencies": "The rho2 calls retain two distinct parties in each cut. The other side gives the same entropy because ψ is pure.",
+      "hypotheses": "The nonnegative vector and real parameter must satisfy each signed radical equation with the matching entropy on its right side.",
+      "nonvacuity": "The archived witness exhibits ell=0 and the corresponding three vanishing paired roots.",
+      "quantifiers": "One common real parameter binds all three equations for the two-party cuts AB, AC and AD.",
+      "scope_and_credit": "Page 2 Eq. (4) supplies all three signs and cut entropies. Page 3 criterion (A) treats the degenerate configurations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If all three cut entropies are zero, each signed factor is zero by its equation. The real fourth root includes zero.",
+      "clause": "volume",
+      "conclusion": "Lean uses the exact prefactor, signs and exponent of Eq. (2), so its zero equality refers to the source volume.",
+      "definitions": "The factor √2/3 multiplies the square root of twice the six-area sum and the fourth root of the four-factor product.",
+      "dependencies": "The volume uses the same three paired roots as AdmissibleFill and Real.rpow at exponent 1/4.",
+      "hypotheses": "The areas are nonnegative. The signed sums add to p+q+r, so their equations force ell≥0 whenever the sum of the cut entropies is positive.",
+      "nonvacuity": "The witness realizes a zero volume, and its universal premise applies this calculation to every admissible tuple.",
+      "quantifiers": "The formula is evaluated at the area vector of each tuple that satisfies the fill predicate.",
+      "scope_and_credit": "Page 2 gives Eq. (2). The positive constant and positive exponent defining F4 on page 3 preserve the zero set of V.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Explicit existence excludes an empty family of fills. The universal clause also covers cases with multiple tuples.",
+      "clause": "fill-quantifiers",
+      "conclusion": "A counterexample must satisfy both premises and fail the cut factorization conclusion.",
+      "definitions": "AdmissibleFill combines six nonnegative coordinates, four marginal sums and the three undivided radical equations.",
+      "dependencies": "Both quantifiers bind the area vector and common real parameter. The value of volume depends on the area vector.",
+      "hypotheses": "An admissible fill exists and its volume, along with that of every other admissible fill, is zero.",
+      "nonvacuity": "The pinned result applies claim using both exists_fill and all_volume_zero for its dimension-eight witness.",
+      "quantifiers": "The existence of a pair (σ, ell) is a premise distinct from the universal quantifier over every admissible pair for the fixed ψ.",
+      "scope_and_credit": "Issue #20861 fixes the all-fills formulation. General existence and uniqueness have distinct numerical evidence on pages 3 and 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both sides are nonempty, so the allowed cuts are the one-versus-three and two-versus-two bipartitions.",
+      "clause": "genuine-direction",
+      "conclusion": "The goal is product factorization across some cut. Nonzero factors may be rescaled by reciprocal constants to obtain unit factors.",
+      "definitions": "Each factor is invariant under changes outside its own side of the cut, and their product gives the original amplitudes.",
+      "dependencies": "The Lean conclusion uses a nonempty set of parties and a nonempty complement to express a proper bipartition.",
+      "hypotheses": "The state is unit normalized, some admissible fill exists, and every admissible fill has volume zero.",
+      "nonvacuity": "The fixed result supplies an admissibly filled pure state that fails factorization for every nontrivial cut.",
+      "quantifiers": "The conclusion existentially chooses one cut and two factors, with pointwise conditions over all basis configurations.",
+      "scope_and_credit": "Page 1 gives the genuine requirement and page 3 argues this implication for qubits. TrureTuring refutes the registered extension.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dfaaab17b73396616680a57c34362e138b173c680ab384c5c6dce0052fc0f0e7",
+  "repository": "lean4human/L4H-20261209-220407-1303-XYMEQuditTetrahedronGenuine",
+  "reviewer_operation": "site-review-5YJecNIYT_-Wl7rtS1GfGZs2A3t10bSC9S-VecehcyQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Target cover the complete question registered in issue #20861. Page 1 gives the genuine criterion and base-two entropy, page 2 supplies Equations (2)–(4), page 3 argues the zero-volume implication for qubits and page 5 proposes the qudit extension. The frozen statement specifies the equal-dimension scope, unit norm, existence, universal vanishing and cut factorization. General fill existence, uniqueness of the area vector, and the other requirements on an entanglement measure have separate scopes in the paper.",
+  "source_digest": "68b277c900067d3e963f01a315cc6ded5aa068e77f3325df81611556cd2ec3f4",
+  "target_id": "proposition"
+}
