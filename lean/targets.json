@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-220407-1303-XYMEQuditTetrahedronGenuine",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $d\\ge 2$ and every unit pure state $\\psi$ of four parties with local Hilbert space $\\mathbb C^d$, suppose an admissible fill exists and every admissible fill has volume zero. Must $\\psi$ be biseparable, meaning a product across some nonempty proper bipartition of the four parties?\n\nThis is the “only vanishes for biseparable states” direction of the paper's genuineness criterion. The equal-dimension formulation includes $d=2$, discussed in the four-qubit part of the paper, and $d>2$, addressed in its scalability conjecture.",
+          "title": "Xie–Younis–Mei–Eberly conjecture on zero entropic tetrahedron volume for four qudits",
+          "value": "The implication tests whether a zero-volume entropic tetrahedron certifies that some bipartition of the four parties is unentangled, even when each party has dimension greater than two."
+        },
+        "zh": {
+          "statement": "设 $d\\ge 2$ 为整数，$\\psi$ 是四方系统的归一化纯态，每一方的希尔伯特空间为 $\\mathbb C^d$。若至少存在一个容许填充，且每个容许填充的体积均为零，$\\psi$ 是否必为二可分态，即能沿某个两侧均非空的二分割写成乘积态？\n\n这里考察论文真纠缠判据中「只有二可分态才给出零体积」这一方向。等局部维数的表述同时涵盖论文讨论的四量子比特情形 $d=2$ 和可扩展性猜想所涉及的 $d>2$。",
+          "title": "谢、尤尼斯、梅与埃伯利的四量子多能级系统熵四面体零体积猜想",
+          "value": "这个命题检验在局部维数超过二时，零体积的熵四面体能否保证四方系统存在一个无纠缠的二分割。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Songbo Xie",
+          "Daniel Younis",
+          "Yuhan Mei",
+          "Joseph H. Eberly"
+        ],
+        "locator": "arXiv:2304.03281v2, p. 5, “Scalability,” second paragraph, ending “Consequently, we conjecture that our tetrahedron measure is also applicable to qudit systems.” See p. 1, “Introduction,” for the genuine requirement, p. 2, Eqs. (2)–(4), for the volume and fill equations, and p. 3, criterion (A), case (c), for the four-qubit argument.",
+        "path": "README.md",
+        "prior_credit": "Xie, Younis, Mei and Eberly state the dimension extension in arXiv:2304.03281v2. TrureTuring issue #20861 records the equal-local-dimension zero-volume implication. The fixed Lean declaration result refutes that implication using a normalized pure state in local dimension eight.",
+        "revision": "3e558f022589d6aebb5d122c01ed06d1bfa2372e",
+        "sha256": "68b277c900067d3e963f01a315cc6ded5aa068e77f3325df81611556cd2ec3f4"
+      },
+      "state": "preparing",
+      "target_digest": "b9d29713886b80221cee6e098fa19e7ba7096cef07353dfcb5c22ce99c3e0cca"
+    }
+  }
 }
