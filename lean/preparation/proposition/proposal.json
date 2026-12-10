@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $d\\ge 2$ and every unit pure state $\\psi$ of four parties with local Hilbert space $\\mathbb C^d$",
+      "id": "state-domain",
+      "lean_fragment": "∀ (d : ℕ), 2 ≤ d → ∀ ψ : (Fin 4 → Fin d) → ℂ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the computational basis the unit norm condition is $\\sum_x|\\psi(x)|^2=1$.",
+      "id": "unit-normalization",
+      "lean_fragment": "    (∑ x, ‖ψ x‖ ^ 2 = 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $S_X=-\\operatorname{Tr}(\\rho_X\\log_2\\rho_X)$ for the von Neumann entropy of the reduced density matrix of $\\psi$ on $X$, with zero eigenvalues contributing zero.",
+      "id": "reduced-entropy",
+      "lean_fragment": "noncomputable def XieYounisMeiEberlyTetrahedron.rho1 {d : ℕ}\n    (ψ : (Fin 4 → Fin d) → ℂ) (i : Fin 4) : Matrix (Fin d) (Fin d) ℂ :=\n  fun a a' =>\n    ∑ x : Fin 4 → Fin d, if x i = a then\n      ψ x * star (ψ (Function.update x i a')) else 0\n\n/-- The two-party reduced density matrix, used only for distinct parties. -/\nnoncomputable def XieYounisMeiEberlyTetrahedron.rho2 {d : ℕ}\n    (ψ : (Fin 4 → Fin d) → ℂ) (i j : Fin 4) :\n    Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ :=\n  fun a a' =>\n    ∑ x : Fin 4 → Fin d, if x i = a.1 ∧ x j = a.2 then\n      ψ x * star (ψ (Function.update (Function.update x i a'.1) j a'.2)) else 0\n\nopen Classical in\n/-- Base-two spectral von Neumann entropy on the Hermitian reduced matrices. -/\nnoncomputable def XieYounisMeiEberlyTetrahedron.entropy2 {n : Type*} [Fintype n] [DecidableEq n]\n    (ρ : Matrix n n ℂ) : ℝ :=\n  (if h : ρ.IsHermitian then ∑ i, Real.negMulLog (h.eigenvalues i) else 0) / Real.log 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The six coordinates $\\sigma_{ij}$, one for each unordered pair, are nonnegative and indexed symmetrically. An admissible fill is such a vector $\\sigma$ together with a real $\\lambda$ satisfying the following equations for every face $i$.\n$$\n\\sigma_{ij}+\\sigma_{ik}+\\sigma_{il}=S_i\\qquad\n(\\{j,k,l\\}=\\{A,B,C,D\\}\\setminus\\{i\\}).",
+      "id": "face-equations",
+      "lean_fragment": "(∀ k, 0 ≤ σ k) ∧\n  σ 0 + σ 1 + σ 2 = entropy2 (rho1 ψ 0) ∧\n  σ 0 + σ 3 + σ 4 = entropy2 (rho1 ψ 1) ∧\n  σ 1 + σ 3 + σ 5 = entropy2 (rho1 ψ 2) ∧\n  σ 2 + σ 4 + σ 5 = entropy2 (rho1 ψ 3) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $p=\\sqrt{\\sigma_{AB}\\sigma_{CD}}$, $q=\\sqrt{\\sigma_{AC}\\sigma_{BD}}$, $r=\\sqrt{\\sigma_{AD}\\sigma_{BC}}$. The three remaining equations are\n$$\n\\begin{aligned}\n-p+q+r &= \\lambda S_{AB},\\\\\np-q+r &= \\lambda S_{AC},\\\\\np+q-r &= \\lambda S_{AD}.\n\\end{aligned}",
+      "id": "radical-equations",
+      "lean_fragment": "-Real.sqrt (σ 0 * σ 5) + Real.sqrt (σ 1 * σ 4) + Real.sqrt (σ 2 * σ 3) =\n    ell * entropy2 (rho2 ψ 0 1) ∧\n  Real.sqrt (σ 0 * σ 5) - Real.sqrt (σ 1 * σ 4) + Real.sqrt (σ 2 * σ 3) =\n    ell * entropy2 (rho2 ψ 0 2) ∧\n  Real.sqrt (σ 0 * σ 5) + Real.sqrt (σ 1 * σ 4) - Real.sqrt (σ 2 * σ 3) =\n    ell * entropy2 (rho2 ψ 0 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The volume in Equation (2) is\n$$\nV(\\sigma)=\\frac{\\sqrt{2}}{3}\\sqrt{2\\sum_{i<j}\\sigma_{ij}}\\,\n  \\bigl((p+q+r)(-p+q+r)(p-q+r)(p+q-r)\\bigr)^{1/4}.",
+      "id": "volume",
+      "lean_fragment": "noncomputable def XieYounisMeiEberlyTetrahedron.volume (σ : Fin 6 → ℝ) : ℝ :=\n  let p := Real.sqrt (σ 0 * σ 5)\n  let q := Real.sqrt (σ 1 * σ 4)\n  let r := Real.sqrt (σ 2 * σ 3)\n  Real.sqrt 2 / 3 * Real.sqrt (2 * ∑ k, σ k) *\n    Real.rpow ((p + q + r) * (-p + q + r) * (p - q + r) * (p + q - r)) (1 / 4)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "suppose an admissible fill exists and every admissible fill has volume zero.",
+      "id": "fill-quantifiers",
+      "lean_fragment": "(∃ σ ell, AdmissibleFill ψ σ ell) →\n    (∀ σ ell, AdmissibleFill ψ σ ell → volume σ = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must $\\psi$ be biseparable, meaning a product across some nonempty proper bipartition of the four parties?",
+      "id": "genuine-direction",
+      "lean_fragment": "def XieYounisMeiEberlyTetrahedron.Biseparable {d : ℕ} (ψ : (Fin 4 → Fin d) → ℂ) : Prop :=\n  ∃ X : Finset (Fin 4), X.Nonempty ∧ Xᶜ.Nonempty ∧\n    ∃ φ χ : (Fin 4 → Fin d) → ℂ,\n      (∀ x y, (∀ i ∈ X, x i = y i) → φ x = φ y) ∧\n      (∀ x y, (∀ i ∉ X, x i = y i) → χ x = χ y) ∧\n      ∀ x, ψ x = φ x * χ x",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3e558f022589d6aebb5d122c01ed06d1bfa2372e",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses this implication with equal local dimension and the original entropies, fill equations and volume. It assumes an admissible fill exists and tests vanishing for every admissible fill.",
+      "credit": "Songbo Xie, Daniel Younis, Yuhan Mei and Joseph H. Eberly propose the qudit extension in arXiv:2304.03281v2. Issue #20861 fixes the TrureTuring formulation, and the pinned TrureTuring result gives its disproof.",
+      "motivation": "The entropic tetrahedron is intended to detect genuine four-party entanglement. This question tests whether vanishing volume still implies biseparability in the extension to a larger local dimension.",
+      "statement": "For every integer $d\\ge 2$ and every unit pure state $\\psi$ of four parties with local Hilbert space $\\mathbb C^d$, suppose an admissible fill exists and every admissible fill has volume zero. Must $\\psi$ be biseparable, meaning a product across some nonempty proper bipartition of the four parties?\n\nThis is the “only vanishes for biseparable states” direction of the paper's genuineness criterion. The equal-dimension formulation includes $d=2$, discussed in the four-qubit part of the paper, and $d>2$, addressed in its scalability conjecture.",
+      "title": "Xie–Younis–Mei–Eberly conjecture on zero entropic tetrahedron volume for four qudits"
+    },
+    "zh": {
+      "contribution": "固定四方具有相同局部维数，沿用论文的熵、填充方程与体积公式。命题要求至少存在一个容许填充，且每个容许填充的体积均为零。",
+      "credit": "Songbo Xie、Daniel Younis、Yuhan Mei 和 Joseph H. Eberly 在 arXiv:2304.03281v2 提出 qudit 推广猜想。TrureTuring 议题 #20861 固定本题的解读，其固定声明 result 给出形式化否证。",
+      "motivation": "熵四面体旨在检测四方真纠缠。本题检验将这一构造推广到更高的局部维数时，零体积是否仍蕴含二可分。",
+      "statement": "设 $d\\ge 2$ 为整数，$\\psi$ 是四方系统的归一化纯态，每一方的希尔伯特空间为 $\\mathbb C^d$。若至少存在一个容许填充，且每个容许填充的体积均为零，$\\psi$ 是否必为二可分态，即能沿某个两侧均非空的二分割写成乘积态？\n\n这里考察论文真纠缠判据中「只有二可分态才给出零体积」这一方向。等局部维数的表述同时涵盖论文讨论的四量子比特情形 $d=2$ 和可扩展性猜想所涉及的 $d>2$。",
+      "title": "谢、尤尼斯、梅与埃伯利的四量子多能级系统熵四面体零体积猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-220407-1303-XYMEQuditTetrahedronGenuine",
+  "review_scope": {
+    "boundary_cases": "Equation (4) remains undivided, allowing the parameter and the area coordinates to vanish in degenerate fills. The statement includes the four-qubit boundary d=2.",
+    "correspondence": {
+      "conclusion": "The pure state must factor across some bipartition with both sides nonempty, expressing the “only vanishes for biseparable states” direction.",
+      "correspondence": "The basis identifies the coefficients with the pure state. Face and radical equalities follow the source cut indices, and the definition of Biseparable implements tensor-product factorization.",
+      "definitions": "The basis reductions, base-two entropy, nonnegative areas, shared parameter, volume and bipartition products correspond to the respective Lean definitions.",
+      "hypotheses": "Each common dimension d≥2 and unit state ψ are considered with explicit fill existence and a zero-volume condition on every admissible fill.",
+      "reviewer": "site-review-5YJecNIYT_-Wl7rtS1GfGZs2A3t10bSC9S-VecehcyQ",
+      "scope": "The source’s qudit extension concerns local dimensions above two. The issue registers a common d≥2 including the separately discussed qubit boundary. The refutation applies at d=8.",
+      "source_statement": "The frozen question selects the zero-to-biseparable direction of the page 1 genuine criterion and the page 5 Scalability conjecture, with page 3 giving the four-qubit context."
+    },
+    "dependencies": "The target uses Mathlib and the definitions in Equations (2)–(4). The proposed disproof adapter cites the TrureTuring result with a full upstream revision.",
+    "domains": "Each of four parties has the same finite local dimension. The state has complex amplitudes, and the six unordered-pair areas and the shared parameter are real.",
+    "nonvacuity": "The explicit existence premise supplies a fill before testing universal vanishing. The fixed dimension-eight witness satisfies both premises and fails biseparability.",
+    "preparer": "site-publication-3e558f022589d6aebb5d122c01ed06d1bfa2372e",
+    "reviewer": "site-review-5YJecNIYT_-Wl7rtS1GfGZs2A3t10bSC9S-VecehcyQ",
+    "source_sha256": "68b277c900067d3e963f01a315cc6ded5aa068e77f3325df81611556cd2ec3f4",
+    "target_digest": "b9d29713886b80221cee6e098fa19e7ba7096cef07353dfcb5c22ce99c3e0cca"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Songbo Xie",
+      "Daniel Younis",
+      "Yuhan Mei",
+      "Joseph H. Eberly"
+    ],
+    "locator": "arXiv:2304.03281v2, p. 5, “Scalability,” second paragraph, ending “Consequently, we conjecture that our tetrahedron measure is also applicable to qudit systems.” See p. 1, “Introduction,” for the genuine requirement, p. 2, Eqs. (2)–(4), for the volume and fill equations, and p. 3, criterion (A), case (c), for the four-qubit argument.",
+    "path": "README.md",
+    "prior_credit": "Xie, Younis, Mei and Eberly state the dimension extension in arXiv:2304.03281v2. TrureTuring issue #20861 records the equal-local-dimension zero-volume implication. The fixed Lean declaration result refutes that implication using a normalized pure state in local dimension eight.",
+    "revision": "3e558f022589d6aebb5d122c01ed06d1bfa2372e",
+    "sha256": "68b277c900067d3e963f01a315cc6ded5aa068e77f3325df81611556cd2ec3f4"
+  },
+  "source_digest": "68b277c900067d3e963f01a315cc6ded5aa068e77f3325df81611556cd2ec3f4",
+  "sources": {
+    "README.md": {
+      "sha256": "68b277c900067d3e963f01a315cc6ded5aa068e77f3325df81611556cd2ec3f4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The one-party reduced density matrix in the computational basis. -/\nnoncomputable def XieYounisMeiEberlyTetrahedron.rho1 {d : ℕ}\n    (ψ : (Fin 4 → Fin d) → ℂ) (i : Fin 4) : Matrix (Fin d) (Fin d) ℂ :=\n  fun a a' =>\n    ∑ x : Fin 4 → Fin d, if x i = a then\n      ψ x * star (ψ (Function.update x i a')) else 0\n\n/-- The two-party reduced density matrix, used only for distinct parties. -/\nnoncomputable def XieYounisMeiEberlyTetrahedron.rho2 {d : ℕ}\n    (ψ : (Fin 4 → Fin d) → ℂ) (i j : Fin 4) :\n    Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ :=\n  fun a a' =>\n    ∑ x : Fin 4 → Fin d, if x i = a.1 ∧ x j = a.2 then\n      ψ x * star (ψ (Function.update (Function.update x i a'.1) j a'.2)) else 0\n\nopen Classical in\n/-- Base-two spectral von Neumann entropy on the Hermitian reduced matrices. -/\nnoncomputable def XieYounisMeiEberlyTetrahedron.entropy2 {n : Type*} [Fintype n] [DecidableEq n]\n    (ρ : Matrix n n ℂ) : ℝ :=\n  (if h : ρ.IsHermitian then ∑ i, Real.negMulLog (h.eigenvalues i) else 0) / Real.log 2\n\n/-- Factorization across a nonempty proper bipartition of the parties. -/\ndef XieYounisMeiEberlyTetrahedron.Biseparable {d : ℕ} (ψ : (Fin 4 → Fin d) → ℂ) : Prop :=\n  ∃ X : Finset (Fin 4), X.Nonempty ∧ Xᶜ.Nonempty ∧\n    ∃ φ χ : (Fin 4 → Fin d) → ℂ,\n      (∀ x y, (∀ i ∈ X, x i = y i) → φ x = φ y) ∧\n      (∀ x y, (∀ i ∉ X, x i = y i) → χ x = χ y) ∧\n      ∀ x, ψ x = φ x * χ x\n\nopen XieYounisMeiEberlyTetrahedron (rho1 rho2 entropy2)\n\n/-- Equations (3) and (4), with coordinates ordered AB, AC, AD, BC, BD, CD. -/\ndef XieYounisMeiEberlyTetrahedron.AdmissibleFill {d : ℕ}\n    (ψ : (Fin 4 → Fin d) → ℂ) (σ : Fin 6 → ℝ) (ell : ℝ) : Prop :=\n  (∀ k, 0 ≤ σ k) ∧\n  σ 0 + σ 1 + σ 2 = entropy2 (rho1 ψ 0) ∧\n  σ 0 + σ 3 + σ 4 = entropy2 (rho1 ψ 1) ∧\n  σ 1 + σ 3 + σ 5 = entropy2 (rho1 ψ 2) ∧\n  σ 2 + σ 4 + σ 5 = entropy2 (rho1 ψ 3) ∧\n  -Real.sqrt (σ 0 * σ 5) + Real.sqrt (σ 1 * σ 4) + Real.sqrt (σ 2 * σ 3) =\n    ell * entropy2 (rho2 ψ 0 1) ∧\n  Real.sqrt (σ 0 * σ 5) - Real.sqrt (σ 1 * σ 4) + Real.sqrt (σ 2 * σ 3) =\n    ell * entropy2 (rho2 ψ 0 2) ∧\n  Real.sqrt (σ 0 * σ 5) + Real.sqrt (σ 1 * σ 4) - Real.sqrt (σ 2 * σ 3) =\n    ell * entropy2 (rho2 ψ 0 3)\n\n/-- The entropic tetrahedron volume from Equation (2). -/\nnoncomputable def XieYounisMeiEberlyTetrahedron.volume (σ : Fin 6 → ℝ) : ℝ :=\n  let p := Real.sqrt (σ 0 * σ 5)\n  let q := Real.sqrt (σ 1 * σ 4)\n  let r := Real.sqrt (σ 2 * σ 3)\n  Real.sqrt 2 / 3 * Real.sqrt (2 * ∑ k, σ k) *\n    Real.rpow ((p + q + r) * (-p + q + r) * (p - q + r) * (p + q - r)) (1 / 4)\n\nopen XieYounisMeiEberlyTetrahedron (AdmissibleFill Biseparable volume)\n\n/-- The zero-volume implication in the equal-local-dimension formulation. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ), 2 ≤ d → ∀ ψ : (Fin 4 → Fin d) → ℂ,\n    (∑ x, ‖ψ x‖ ^ 2 = 1) →\n    (∃ σ ell, AdmissibleFill ψ σ ell) →\n    (∀ σ ell, AdmissibleFill ψ σ ell → volume σ = 0) → Biseparable ψ\n",
+    "state": "preparing",
+    "target_digest": "b9d29713886b80221cee6e098fa19e7ba7096cef07353dfcb5c22ce99c3e0cca"
+  },
+  "target_id": "proposition"
+}

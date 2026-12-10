@@ -24,6 +24,30 @@
           "value": "这个命题检验在局部维数超过二时，零体积的熵四面体能否保证四方系统存在一个无纠缠的二分割。"
         }
       },
+      "review": {
+        "boundary_cases": "Equation (4) remains undivided, allowing the parameter and the area coordinates to vanish in degenerate fills. The statement includes the four-qubit boundary d=2.",
+        "correspondence": {
+          "conclusion": "The pure state must factor across some bipartition with both sides nonempty, expressing the “only vanishes for biseparable states” direction.",
+          "correspondence": "The basis identifies the coefficients with the pure state. Face and radical equalities follow the source cut indices, and the definition of Biseparable implements tensor-product factorization.",
+          "definitions": "The basis reductions, base-two entropy, nonnegative areas, shared parameter, volume and bipartition products correspond to the respective Lean definitions.",
+          "hypotheses": "Each common dimension d≥2 and unit state ψ are considered with explicit fill existence and a zero-volume condition on every admissible fill.",
+          "reviewer": "site-review-5YJecNIYT_-Wl7rtS1GfGZs2A3t10bSC9S-VecehcyQ",
+          "scope": "The source’s qudit extension concerns local dimensions above two. The issue registers a common d≥2 including the separately discussed qubit boundary. The refutation applies at d=8.",
+          "source_statement": "The frozen question selects the zero-to-biseparable direction of the page 1 genuine criterion and the page 5 Scalability conjecture, with page 3 giving the four-qubit context."
+        },
+        "dependencies": "The target uses Mathlib and the definitions in Equations (2)–(4). The proposed disproof adapter cites the TrureTuring result with a full upstream revision.",
+        "domains": "Each of four parties has the same finite local dimension. The state has complex amplitudes, and the six unordered-pair areas and the shared parameter are real.",
+        "evidence": {
+          "audit_sha256": "ed5daa2f6a271a714fa997b13ede2e87185742615c675d8595fe74e15d6da97b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dfaaab17b73396616680a57c34362e138b173c680ab384c5c6dce0052fc0f0e7"
+        },
+        "nonvacuity": "The explicit existence premise supplies a fill before testing universal vanishing. The fixed dimension-eight witness satisfies both premises and fails biseparability.",
+        "preparer": "site-publication-3e558f022589d6aebb5d122c01ed06d1bfa2372e",
+        "reviewer": "site-review-5YJecNIYT_-Wl7rtS1GfGZs2A3t10bSC9S-VecehcyQ",
+        "source_sha256": "68b277c900067d3e963f01a315cc6ded5aa068e77f3325df81611556cd2ec3f4",
+        "target_digest": "b9d29713886b80221cee6e098fa19e7ba7096cef07353dfcb5c22ce99c3e0cca"
+      },
       "source": {
         "authors": [
           "Songbo Xie",
@@ -37,7 +61,7 @@
         "revision": "3e558f022589d6aebb5d122c01ed06d1bfa2372e",
         "sha256": "68b277c900067d3e963f01a315cc6ded5aa068e77f3325df81611556cd2ec3f4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b9d29713886b80221cee6e098fa19e7ba7096cef07353dfcb5c22ce99c3e0cca"
     }
   }
